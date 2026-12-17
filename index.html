@@ -33,6 +33,7 @@
       <a class="link" href="#bilder">Bilder</a>
       <a class="link" href="#umgebung">Umgebung</a>
       <a class="link" href="#faq">Fragen</a>
+      <a class="link" href="#anfrage">Freie Termine</a>
       <a class="btn" href="#anfrage">Anfrage stellen</a>
     </nav>
   </div>
@@ -262,9 +263,18 @@
     <form class="form" id="requestForm" novalidate>
       <fieldset>
         <legend>1. Reisezeitraum</legend>
+        <div class="cal" id="cal" aria-label="Belegungskalender">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="Vorheriger Monat">‹</button>
+            <span class="cal-hint" id="calHint">Anreisetag wählen</span>
+            <button type="button" class="cal-nav" id="calNext" aria-label="Nächster Monat">›</button>
+          </div>
+          <div class="cal-months" id="calMonths"></div>
+          <div class="cal-legend"><span><i class="lg free"></i>frei</span><span><i class="lg booked"></i>belegt</span><span><i class="lg sel"></i>eure Auswahl</span><span class="cal-upd" id="calUpd"></span></div>
+        </div>
         <div class="row">
           <div class="field"><label for="arrival">Anreise</label><input type="date" id="arrival" name="Anreise" required><span class="err">Bitte Anreisedatum wählen.</span></div>
-          <div class="field"><label for="departure">Abreise</label><input type="date" id="departure" name="Abreise" required><span class="err">Abreise muss nach der Anreise liegen.</span></div>
+          <div class="field"><label for="departure">Abreise</label><input type="date" id="departure" name="Abreise" required><span class="err" id="depErr">Abreise muss nach der Anreise liegen.</span></div>
         </div>
         <div class="field"><label for="flex">Seid ihr flexibel? <span class="opt">(optional)</span></label>
           <select id="flex" name="Flexibilität">
@@ -338,6 +348,7 @@
 
 <div class="mobile-cta"><a class="btn" href="#anfrage">Verfügbarkeit anfragen · −10 %</a></div>
 
+<script src="assets/calendar.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

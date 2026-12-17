@@ -14,6 +14,9 @@ Entwurf auf GitHub Pages, später Übernahme nach WordPress.
 | `mietbedingungen.html` | Mietbedingungen / AGB |
 | `assets/style.css` | Gestaltung, nur Systemschriften (keine Google Fonts) |
 | `assets/app.js` | Galerie, Formularprüfung, Mail-Versand |
+| `assets/calendar.js` | Belegungskalender im Anfrageformular |
+| `data/belegung.json` | Belegte Zeiträume, wird automatisch erzeugt |
+| `scripts/ical_to_json.py` + `.github/workflows/belegung.yml` | Kalender-Sync alle 3 Stunden |
 | `img/` | Fotos hier ablegen: `foto-01.jpg` bis `foto-09.jpg` |
 
 ## Fotos einfügen
@@ -34,3 +37,16 @@ Alle offenen Angaben sind auf der Seite **gelb markiert** (`class="ph"`). Vor de
 
 - Formular: Der Entwurf öffnet per `mailto:` das Mailprogramm des Besuchers. In WordPress durch ein Formular-Plugin ersetzen (z. B. Contact Form 7) mit denselben Feldern, Empfänger `deichbrise_nib@yahoo.com`.
 - Datenschutz: Hoster und Plugin in Abschnitt 3 und 5 eintragen, GitHub-Hinweis löschen.
+
+## Belegungskalender (iCal-Sync)
+
+Eine GitHub Action ruft alle 3 Stunden den iCal-Link ab und schreibt die belegten Zeiträume nach `data/belegung.json`. Die Seite zeigt sie im Kalender an, belegte Tage lassen sich nicht auswählen. Gespeichert werden nur Datumsbereiche, keine Gästenamen.
+
+**Einrichtung (einmalig):**
+1. Repo → Settings → Secrets and variables → Actions → **New repository secret**
+2. Name: `ICAL_URLS` · Wert: der iCal-Link (mehrere Kalender: ein Link pro Zeile, z. B. Booking.com und Holidu)
+3. Repo → Actions → „Belegungskalender synchronisieren“ → **Run workflow** (erster Abgleich sofort)
+
+Der Link gehört **nicht** in den Code, weil das Repo öffentlich ist.
+
+**WordPress:** Dort z. B. das Plugin „WP Booking Calendar“ oder „ICS Calendar“ mit demselben iCal-Link nutzen.

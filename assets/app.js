@@ -135,7 +135,11 @@
       var bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
       ok = setInvalid(el, bad) && ok;
     });
-    ok = setInvalid(departure, !departure.value || nights() < 1) && ok;
+    var clash = window.DB_CAL && window.DB_CAL.overlaps(arrival.value, departure.value);
+    document.getElementById("depErr").textContent = clash
+      ? "In diesem Zeitraum ist das Haus schon belegt. Bitte im Kalender einen freien Zeitraum wählen."
+      : "Abreise muss nach der Anreise liegen.";
+    ok = setInvalid(departure, !departure.value || nights() < 1 || clash) && ok;
     var consent = form.querySelector("#terms").checked && form.querySelector("#privacy").checked;
     form.querySelector("#consentErr").style.display = consent ? "none" : "block";
     ok = ok && consent;
