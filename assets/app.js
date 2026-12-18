@@ -3,6 +3,9 @@
   "use strict";
 
   var EMAIL = "deichbrise_nib@yahoo.com";
+  // Versand über FormSubmit (kein Konto nötig). Die allererste Anfrage löst eine
+  // Bestätigungs-Mail an EMAIL aus, die einmal angeklickt werden muss.
+  var ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
   var MIN_NIGHTS = 3;
   var WEEK_PRICE = 700;      // € pro Woche, keine Saisonpreise
   var CLEANING = 100;        // € Endreinigung, obligatorisch
@@ -214,8 +217,67 @@
     ].join("\n");
 
     var subject = "Anfrage Haus Deichbrise: " + fmt(arrival.value) + " – " + fmt(departure.value) + " (" + v("lastname") + ")";
-    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    form.querySelector("#success").style.display = "block";
+    var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    var payload = {
+      _subject: subject,
+      _template: "box",
+      _captcha: "false",
+      _honey: (form.querySelector("[name=_honey]") || {}).value || "",
+      "Name": v("firstname") + " " + v("lastname"),
+      "email": v("email"),
+      "Telefon": v("phone"),
+      "Anreise": fmt(arrival.value),
+      "Abreise": fmt(departure.value) + " (" + nights() + " Nächte)",
+      "Anfrage": body
+    };
+
+    var btn = form.querySelector("button[type=submit]");
+    var okBox = form.querySelector("#success");
+    var failBox = form.querySelector("#sendFail");
+    btn.disabled = true;
+    btn.textContent = "Wird gesendet …";
+    okBox.style.display = "none";
+    failBox.style.display = "none";
+
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (res) {
+        clearTimeout(timer);
+        if (String(res.success) === "true") {
+          okBox.style.display = "block";
+          btn.textContent = "Anfrage gesendet ✓";
+          okBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          throw new Error(res.message || "Versand fehlgeschlagen");
+        }
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        btn.disabled = false;
+        btn.textContent = "Unverbindlich anfragen →";
+        failBox.querySelector("#mailtoLink").href = mailto;
+        failBox.querySelector("#copyText").value = "An: " + EMAIL + "\nBetreff: " + subject + "\n\n" + body;
+        failBox.style.display = "block";
+        failBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+  });
+
+  var copyBtn = form.querySelector("#copyBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var ta = form.querySelector("#copyText");
+    ta.select();
+    var done = function () { copyBtn.textContent = "Kopiert ✓"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
   });
 
   form.querySelectorAll("input").forEach(function (el) {

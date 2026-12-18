@@ -34,7 +34,8 @@ Alle offenen Angaben sind auf der Seite **gelb markiert** (`class="ph"`). Vor de
 
 ## Umzug nach WordPress
 
-- Formular: Der Entwurf öffnet per `mailto:` das Mailprogramm des Besuchers. In WordPress durch ein Formular-Plugin ersetzen (z. B. Contact Form 7) mit denselben Feldern, Empfänger `deichbrise_nib@yahoo.com`.
+- Formular: Der Entwurf sendet über **FormSubmit** (`formsubmit.co/ajax/deichbrise_nib@yahoo.com`). Bei der allerersten Anfrage schickt FormSubmit eine Bestätigungs-Mail an das Postfach, die **einmal angeklickt** werden muss. Erst danach kommen Anfragen an. Schlägt der Versand fehl, bekommt der Besucher einen Mail-Link und den Text zum Kopieren.
+- Formular in WordPress: In WordPress durch ein Formular-Plugin ersetzen (z. B. Contact Form 7) mit denselben Feldern, Empfänger `deichbrise_nib@yahoo.com`.
 - Datenschutz: Hoster und Plugin in Abschnitt 3 und 5 eintragen, GitHub-Hinweis löschen.
 
 ## Belegungskalender (iCal-Sync)

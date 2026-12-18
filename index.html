@@ -332,9 +332,16 @@
       </fieldset>
 
       <div class="summary-box" id="summary"></div>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn" type="submit">Unverbindlich anfragen →</button>
-      <p class="form-note">Entwurfs-Version: Beim Absenden öffnet sich euer E-Mail-Programm mit der fertigen Anfrage an deichbrise_nib@yahoo.com.</p>
-      <div class="success" id="success"><strong>Danke!</strong> Euer E-Mail-Programm sollte sich jetzt geöffnet haben. Bitte die Nachricht dort noch absenden. Falls nicht, schreibt einfach an <a href="mailto:deichbrise_nib@yahoo.com">deichbrise_nib@yahoo.com</a>.</div>
+      <p class="form-note">Eure Anfrage geht direkt an den Vermieter. Ihr bekommt innerhalb von 24 Stunden eine Antwort per E-Mail oder Telefon.</p>
+      <div class="success" id="success"><strong>Danke, eure Anfrage ist angekommen!</strong> Jürgen Mommsen prüft die Verfügbarkeit und meldet sich innerhalb von 24 Stunden bei euch. Bitte schaut auch in den Spam-Ordner.</div>
+      <div class="success fail" id="sendFail">
+        <strong>Die Anfrage konnte gerade nicht automatisch gesendet werden.</strong> Eure Angaben sind nicht verloren. Bitte schickt sie auf einem dieser Wege:
+        <div class="btn-row" style="margin-top:14px"><a class="btn" id="mailtoLink" href="#">Mit E-Mail-Programm senden</a><button type="button" class="btn ghost" id="copyBtn">Text kopieren</button></div>
+        <p style="margin:12px 0 6px;font-size:.9rem">Kopierten Text einfach in eine E-Mail an <strong>deichbrise_nib@yahoo.com</strong> einfügen.</p>
+        <textarea id="copyText" readonly style="width:100%;min-height:120px;font:inherit;font-size:.85rem;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff"></textarea>
+      </div>
     </form>
   </div>
 </section>
