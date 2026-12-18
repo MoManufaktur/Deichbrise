@@ -156,6 +156,11 @@
       ? "In diesem Zeitraum ist das Haus schon belegt. Bitte im Kalender einen freien Zeitraum wählen."
       : "Bitte mindestens " + MIN_NIGHTS + " Nächte wählen.";
     ok = setInvalid(departure, !departure.value || nights() < MIN_NIGHTS || clash) && ok;
+    var sunday = arrival.value && new Date(arrival.value + "T12:00").getDay() === 0;
+    arrival.closest(".field").querySelector(".err").textContent = sunday ? "Anreise ist Montag bis Samstag möglich." : "Bitte Anreisedatum wählen.";
+    ok = setInvalid(arrival, !arrival.value || sunday) && ok;
+    var total = (parseInt(adults.value, 10) || 0) + (parseInt(children.value, 10) || 0);
+    if (total > 4) { agesField.classList.add("invalid"); agesField.style.display = ""; ok = false; }
     var consent = form.querySelector("#terms").checked && form.querySelector("#privacy").checked;
     form.querySelector("#consentErr").style.display = consent ? "none" : "block";
     ok = ok && consent;

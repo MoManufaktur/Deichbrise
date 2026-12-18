@@ -9,6 +9,8 @@
   var WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
   var MIN_NIGHTS = 3;
+  function isSunday(s) { return new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)).getDay() === 0; }
+  function canDepart(a, s) { return s >= addDays(a, MIN_NIGHTS) && !overlaps(a, s); }
   var booked = [];          // [{start:"YYYY-MM-DD", end:"YYYY-MM-DD"}]
   var loaded = false;
 
@@ -82,6 +84,8 @@
         if (!(a && !d && s >= addDays(a, MIN_NIGHTS) && !overlaps(a, s))) b.disabled = true;
       } else if (a && !d && s > a && s < addDays(a, MIN_NIGHTS)) {
         cls.push("in"); b.title = "Mindestaufenthalt " + MIN_NIGHTS + " Nächte";
+      } else if (isSunday(s) && !(a && !d && s > a && canDepart(a, s))) {
+        cls.push("noarr"); b.title = "Keine Anreise am Sonntag";
       }
       if (s === todayIso) cls.push("today");
       if (s === a || s === d) cls.push("sel");
@@ -112,9 +116,9 @@
     var b = e.target.closest("button[data-day]");
     if (!b || b.disabled) return;
     var s = b.dataset.day, a = arrival.value, d = departure.value;
-    if (a && !d && s >= addDays(a, MIN_NIGHTS) && !overlaps(a, s)) {
+    if (a && !d && s > a && canDepart(a, s)) {
       setInput(departure, s);
-    } else if (!nightBooked(s)) {
+    } else if (!nightBooked(s) && !isSunday(s)) {
       // neue Anreise; Abreise leeren (app.js schlägt sonst +7 Tage vor)
       departure.value = "";
       arrival.value = s;
