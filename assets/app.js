@@ -3,6 +3,11 @@
   "use strict";
 
   var EMAIL = "deichbrise_nib@yahoo.com";
+  var MIN_NIGHTS = 3;
+  var WEEK_PRICE = 700;      // € pro Woche, keine Saisonpreise
+  var CLEANING = 100;        // € Endreinigung, obligatorisch
+  var DISCOUNT = 0.10;       // Direkt-Vorteil ab 7 Nächten
+  var eur = function (v) { return v.toLocaleString("de-DE", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €"; };
 
   /* ---------- Fotos ----------
      Fotos einfach als img/foto-01.jpg, foto-02.jpg ... ablegen.
@@ -98,8 +103,18 @@
     var n = nights();
     if (n > 0) {
       var fmt = function (v) { return new Date(v).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }); };
-      summary.innerHTML = "<strong>" + n + " Nächte</strong> · " + fmt(arrival.value) + " bis " + fmt(departure.value) +
-        (n >= 7 ? "<br>✓ Direkt-Vorteil: 10 % auf den Wochenpreis" : "<br>Tipp: Ab 7 Nächten gilt der Direkt-Vorteil von 10 %.");
+      var html = "<strong>" + n + " Nächte</strong> · " + fmt(arrival.value) + " bis " + fmt(departure.value);
+      if (n < MIN_NIGHTS) {
+        html += "<br>Mindestaufenthalt: " + MIN_NIGHTS + " Nächte.";
+      } else if (n >= 7) {
+        var rent = Math.round(WEEK_PRICE / 7 * n * 100) / 100;
+        var off = Math.round(rent * DISCOUNT * 100) / 100;
+        html += "<br>Mietpreis " + eur(rent) + " − 10 % Direkt-Vorteil " + eur(off) + " + Endreinigung " + eur(CLEANING) +
+          "<br><strong>Richtpreis: " + eur(rent - off + CLEANING) + "</strong> · zzgl. 200 € Kaution (wird erstattet)";
+      } else {
+        html += "<br>Tipp: Ab 7 Nächten spart ihr 10 % auf den Mietpreis.";
+      }
+      summary.innerHTML = html + (n >= MIN_NIGHTS ? "<br><small>Unverbindlich. Den verbindlichen Preis nennt euch der Vermieter im Angebot.</small>" : "");
       summary.classList.add("show");
     } else {
       summary.classList.remove("show");
@@ -112,7 +127,8 @@
       departure.min = d.toISOString().slice(0, 10);
       if (!departure.value || departure.value <= arrival.value) {
         var w = new Date(arrival.value); w.setDate(w.getDate() + 7);
-        departure.value = w.toISOString().slice(0, 10);
+        var wIso = w.toISOString().slice(0, 10);
+        if (!(window.DB_CAL && window.DB_CAL.overlaps(arrival.value, wIso))) departure.value = wIso;
       }
     }
     updateSummary();
@@ -138,8 +154,8 @@
     var clash = window.DB_CAL && window.DB_CAL.overlaps(arrival.value, departure.value);
     document.getElementById("depErr").textContent = clash
       ? "In diesem Zeitraum ist das Haus schon belegt. Bitte im Kalender einen freien Zeitraum wählen."
-      : "Abreise muss nach der Anreise liegen.";
-    ok = setInvalid(departure, !departure.value || nights() < 1 || clash) && ok;
+      : "Bitte mindestens " + MIN_NIGHTS + " Nächte wählen.";
+    ok = setInvalid(departure, !departure.value || nights() < MIN_NIGHTS || clash) && ok;
     var consent = form.querySelector("#terms").checked && form.querySelector("#privacy").checked;
     form.querySelector("#consentErr").style.display = consent ? "none" : "block";
     ok = ok && consent;

@@ -8,6 +8,7 @@
   var MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   var WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
+  var MIN_NIGHTS = 3;
   var booked = [];          // [{start:"YYYY-MM-DD", end:"YYYY-MM-DD"}]
   var loaded = false;
 
@@ -78,7 +79,9 @@
         cls.push("booked");
         b.setAttribute("aria-label", s + " belegt");
         // Ein belegter Tag kann trotzdem Abreisetag sein, wenn nur die Nacht danach belegt ist
-        if (!(a && !d && s > a && !overlaps(a, s))) b.disabled = true;
+        if (!(a && !d && s >= addDays(a, MIN_NIGHTS) && !overlaps(a, s))) b.disabled = true;
+      } else if (a && !d && s > a && s < addDays(a, MIN_NIGHTS)) {
+        cls.push("in"); b.title = "Mindestaufenthalt " + MIN_NIGHTS + " Nächte";
       }
       if (s === todayIso) cls.push("today");
       if (s === a || s === d) cls.push("sel");
@@ -100,7 +103,7 @@
     next.disabled = offset >= MAX_OFFSET;
     var a = arrival.value, d = departure.value;
     if (a && d && overlaps(a, d)) hint.textContent = "Zeitraum überschneidet sich mit einer Belegung";
-    else if (a && !d) hint.textContent = "Jetzt Abreisetag wählen";
+    else if (a && !d) hint.textContent = "Jetzt Abreisetag wählen (mind. " + MIN_NIGHTS + " Nächte)";
     else if (a && d) hint.textContent = "Zeitraum gewählt – Klick setzt neu";
     else hint.textContent = "Anreisetag wählen";
   }
@@ -109,14 +112,14 @@
     var b = e.target.closest("button[data-day]");
     if (!b || b.disabled) return;
     var s = b.dataset.day, a = arrival.value, d = departure.value;
-    if (a && !d && s > a && !overlaps(a, s)) {
+    if (a && !d && s >= addDays(a, MIN_NIGHTS) && !overlaps(a, s)) {
       setInput(departure, s);
     } else if (!nightBooked(s)) {
       // neue Anreise; Abreise leeren (app.js schlägt sonst +7 Tage vor)
       departure.value = "";
       arrival.value = s;
       var p = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + 1);
-      departure.min = iso(p);
+      departure.min = addDays(s, MIN_NIGHTS);
     }
     render();
   });

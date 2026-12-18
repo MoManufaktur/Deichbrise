@@ -21,6 +21,10 @@ import re
 import sys
 import urllib.request
 
+# Blöcke über diese Länge gelten als "Kalender geschlossen" (z. B. Inserat auf dem
+# Portal inaktiv) und werden NICHT als Belegung übernommen. Per Umgebungsvariable änderbar.
+MAX_BLOCK_DAYS = int(os.environ.get("MAX_BLOCK_DAYS", "60"))
+
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "belegung.json")
 
 
@@ -88,7 +92,15 @@ def main():
             print(f"Fehler bei Kalender {i}: {exc}", file=sys.stderr)
             return 1
         print(f"Kalender {i}: {len(events)} Einträge")
-        ranges += [(e["start"], e["end"]) for e in events if e["end"] > today]
+        for e in events:
+            if e["end"] <= today:
+                continue
+            days = (e["end"] - e["start"]).days
+            if days > MAX_BLOCK_DAYS:
+                print(f"  WARNUNG: Block {e['start']} bis {e['end']} ({days} Tage) ignoriert. "
+                      "Ist der Kalender auf dem Portal geschlossen?")
+                continue
+            ranges.append((e["start"], e["end"]))
     booked = [{"start": s.isoformat(), "end": e.isoformat()} for s, e in merge(ranges)]
 
     new = {"booked": booked}

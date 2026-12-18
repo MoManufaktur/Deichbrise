@@ -30,7 +30,6 @@ Alle offenen Angaben sind auf der Seite **gelb markiert** (`class="ph"`). Vor de
 - [ ] Alle gelben Platzhalter ersetzen
 - [ ] Gelben Entwurfsbalken (`.draft-bar`) entfernen
 - [ ] `<meta name="robots" content="noindex, nofollow">` entfernen
-- [ ] Holidu-Vertrag auf Direktbuchung und Preisvorteil prüfen
 - [ ] Rechtstexte prüfen lassen (Anwalt oder Generator, z. B. eRecht24)
 
 ## Umzug nach WordPress
@@ -46,6 +45,8 @@ Eine GitHub Action ruft alle 3 Stunden den iCal-Link ab und schreibt die belegte
 1. Repo → Settings → Secrets and variables → Actions → **New repository secret**
 2. Name: `ICAL_URLS` · Wert: der iCal-Link (mehrere Kalender: ein Link pro Zeile, z. B. Booking.com und Holidu)
 3. Repo → Actions → „Belegungskalender synchronisieren“ → **Run workflow** (erster Abgleich sofort)
+
+Blöcke über 60 Tage werden als „Kalender geschlossen“ gewertet und ignoriert (änderbar über `MAX_BLOCK_DAYS` in `scripts/ical_to_json.py`).
 
 Der Link gehört **nicht** in den Code, weil das Repo öffentlich ist.
 
