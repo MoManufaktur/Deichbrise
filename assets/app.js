@@ -104,7 +104,10 @@
     if (n > 0) {
       var fmt = function (v) { return new Date(v).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }); };
       var html = "<strong>" + n + " Nächte</strong> · " + fmt(arrival.value) + " bis " + fmt(departure.value);
-      if (n < MIN_NIGHTS) {
+      if (window.DB_CAL && window.DB_CAL.overlaps(arrival.value, departure.value)) {
+        html += "<br>In diesem Zeitraum ist das Haus schon belegt.";
+        n = 0;
+      } else if (n < MIN_NIGHTS) {
         html += "<br>Mindestaufenthalt: " + MIN_NIGHTS + " Nächte.";
       } else if (n >= 7) {
         var rent = Math.round(WEEK_PRICE / 7 * n * 100) / 100;

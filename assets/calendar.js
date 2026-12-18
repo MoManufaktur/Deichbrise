@@ -68,7 +68,7 @@
     var startWd = (new Date(y, m, 1).getDay() + 6) % 7;
     for (var i = 0; i < startWd; i++) g.appendChild(document.createElement("span"));
     var days = new Date(y, m + 1, 0).getDate();
-    var a = arrival.value, d = departure.value;
+    var a = arrival.value, d = departure.value, pick = picking();
     for (var day = 1; day <= days; day++) {
       var s = iso(new Date(y, m, day));
       var b = document.createElement("button");
@@ -80,11 +80,11 @@
       else if (nightBooked(s)) {
         cls.push("booked");
         b.setAttribute("aria-label", s + " belegt");
-        // Ein belegter Tag kann trotzdem Abreisetag sein, wenn nur die Nacht danach belegt ist
-        if (!(a && !d && s >= addDays(a, MIN_NIGHTS) && !overlaps(a, s))) b.disabled = true;
-      } else if (a && !d && s > a && s < addDays(a, MIN_NIGHTS)) {
-        cls.push("in"); b.title = "Mindestaufenthalt " + MIN_NIGHTS + " Nächte";
-      } else if (isSunday(s) && !(a && !d && s > a && canDepart(a, s))) {
+        // Ein belegter Tag kann Abreisetag sein, wenn die Nächte davor frei sind
+        if (!(pick && s > a && !overlaps(a, s))) b.disabled = true;
+      } else if (pick && s > a && s < addDays(a, MIN_NIGHTS)) {
+        cls.push("short"); b.title = "Mindestaufenthalt " + MIN_NIGHTS + " Nächte";
+      } else if (isSunday(s) && !(pick && s > a)) {
         cls.push("noarr"); b.title = "Keine Anreise am Sonntag";
       }
       if (s === todayIso) cls.push("today");
@@ -97,6 +97,17 @@
     return wrap;
   }
 
+  /* Abreise wird gewählt, solange Anreise steht und noch kein gültiger Abreisetag */
+  function picking() {
+    var a = arrival.value, d = departure.value;
+    return !!a && (!d || d <= a || !canDepart(a, d));
+  }
+
+  function setHint(text, warn) {
+    hint.textContent = text;
+    hint.classList.toggle("warn", !!warn);
+  }
+
   function render() {
     monthsEl.innerHTML = "";
     for (var k = 0; k < 2; k++) {
@@ -106,26 +117,32 @@
     prev.disabled = offset <= 0;
     next.disabled = offset >= MAX_OFFSET;
     var a = arrival.value, d = departure.value;
-    if (a && d && overlaps(a, d)) hint.textContent = "Zeitraum überschneidet sich mit einer Belegung";
-    else if (a && !d) hint.textContent = "Jetzt Abreisetag wählen (mind. " + MIN_NIGHTS + " Nächte)";
-    else if (a && d) hint.textContent = "Zeitraum gewählt – Klick setzt neu";
-    else hint.textContent = "Anreisetag wählen";
+    if (a && d && d > a && overlaps(a, d)) setHint("Zeitraum überschneidet sich mit einer Belegung – bitte anderen Abreisetag wählen", true);
+    else if (a && d && d > a && d < addDays(a, MIN_NIGHTS)) setHint("Mindestaufenthalt " + MIN_NIGHTS + " Nächte – bitte späteren Abreisetag wählen", true);
+    else if (a && (!d || d <= a)) setHint("Jetzt Abreisetag wählen (mind. " + MIN_NIGHTS + " Nächte)");
+    else if (a && d) setHint("Zeitraum gewählt – neuer Klick wählt neue Anreise");
+    else setHint("Anreisetag wählen (Mo–Sa)");
   }
 
   monthsEl.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-day]");
     if (!b || b.disabled) return;
-    var s = b.dataset.day, a = arrival.value, d = departure.value;
-    if (a && !d && s > a && canDepart(a, s)) {
+    var s = b.dataset.day, a = arrival.value;
+    if (picking() && s > a) {
+      // Abreisetag immer ins Feld übernehmen; ist er ungültig, zeigt der Hinweis warum
       setInput(departure, s);
-    } else if (!nightBooked(s) && !isSunday(s)) {
-      // neue Anreise; Abreise leeren (app.js schlägt sonst +7 Tage vor)
-      departure.value = "";
-      arrival.value = s;
-      var p = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + 1);
-      departure.min = addDays(s, MIN_NIGHTS);
+      return;
     }
-    render();
+    if (nightBooked(s)) return;
+    if (isSunday(s)) {
+      render();
+      setHint("Am Sonntag ist keine Anreise möglich – bitte Montag bis Samstag wählen", true);
+      return;
+    }
+    // neue Anreise
+    arrival.value = s;
+    departure.min = addDays(s, MIN_NIGHTS);
+    setInput(departure, "");
   });
   prev.addEventListener("click", function () { if (offset > 0) { offset--; render(); } });
   next.addEventListener("click", function () { if (offset < MAX_OFFSET) { offset++; render(); } });
