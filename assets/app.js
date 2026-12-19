@@ -235,6 +235,28 @@
     var btn = form.querySelector("button[type=submit]");
     var okBox = form.querySelector("#success");
     var failBox = form.querySelector("#sendFail");
+    function showFallback(own) {
+      okBox.style.display = "none";
+      failBox.querySelector("#failTitle").textContent = own
+        ? "Eure Anfrage ist fertig vorbereitet."
+        : "Die Anfrage konnte gerade nicht automatisch gesendet werden.";
+      failBox.querySelector("#failSub").textContent = own
+        ? "Wählt euer Mailkonto, prüft die Mail und klickt auf „Senden“:"
+        : "Eure Angaben sind nicht verloren. Bitte schickt sie auf einem dieser Wege:";
+      btn.disabled = false;
+      btn.textContent = "Unverbindlich anfragen →";
+      failBox.querySelector("#mailtoLink").href = mailto;
+      var to = encodeURIComponent(EMAIL), su = encodeURIComponent(subject), bo = encodeURIComponent(body);
+      failBox.querySelector("#gmailLink").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + su + "&body=" + bo;
+      failBox.querySelector("#outlookLink").href = "https://outlook.live.com/mail/0/deeplink/compose?to=" + to + "&subject=" + su + "&body=" + bo;
+      failBox.querySelector("#yahooLink").href = "https://compose.mail.yahoo.com/?to=" + to + "&subject=" + su + "&body=" + bo;
+      failBox.querySelector("#copyText").value = "An: " + EMAIL + "\nBetreff: " + subject + "\n\n" + body;
+      failBox.style.display = "block";
+      failBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+    if (useOwnMail) { useOwnMail = false; showFallback(true); return; }
+
     btn.disabled = true;
     btn.textContent = "Wird gesendet …";
     okBox.style.display = "none";
@@ -262,13 +284,16 @@
       })
       .catch(function () {
         clearTimeout(timer);
-        btn.disabled = false;
-        btn.textContent = "Unverbindlich anfragen →";
-        failBox.querySelector("#mailtoLink").href = mailto;
-        failBox.querySelector("#copyText").value = "An: " + EMAIL + "\nBetreff: " + subject + "\n\n" + body;
-        failBox.style.display = "block";
-        failBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        showFallback();
       });
+  });
+
+  var useOwnMail = false;
+  var ownMail = form.querySelector("#ownMail");
+  if (ownMail) ownMail.addEventListener("click", function () {
+    useOwnMail = true;
+    if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true }));
+    setTimeout(function () { useOwnMail = false; }, 0);
   });
 
   var copyBtn = form.querySelector("#copyBtn");

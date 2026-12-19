@@ -171,6 +171,9 @@ p{margin:0 0 1em}
 .err{color:#9b2c2c;font-size:.85rem;margin-top:4px;display:none}
 .field.invalid input,.field.invalid select{border-color:#c0504d}
 .field.invalid .err{display:block}
+.webmail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.webmail .btn{margin-top:0!important;padding:12px 10px}
+@media (max-width:520px){.webmail{grid-template-columns:1fr}}
 .success.fail{background:#fdf3e7;border-color:#d9a35b}
 .success{display:none;background:#eef4ea;border:1px solid var(--dune);border-radius:12px;padding:18px;margin-top:14px}
 @media (max-width:900px){.form-wrap{grid-template-columns:1fr}}
