@@ -12,50 +12,41 @@
   var DISCOUNT = 0.10;       // Direkt-Vorteil ab 7 Nächten
   var eur = function (v) { return v.toLocaleString("de-DE", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " €"; };
 
-  /* ---------- Fotos ----------
-     Fotos einfach als img/foto-01.jpg, foto-02.jpg ... ablegen.
-     Fehlt eine Datei, erscheint ein farbiger Platzhalter. */
-  var PHOTOS = [
-    ["foto-01.jpg", "Haus & Garten"],
-    ["foto-02.jpg", "Wohnzimmer"],
-    ["foto-03.jpg", "Küche"],
-    ["foto-04.jpg", "Schlafzimmer"],
-    ["foto-05.jpg", "Kinderzimmer"],
-    ["foto-06.jpg", "Badezimmer"],
-    ["foto-07.jpg", "Terrasse"],
-    ["foto-08.jpg", "Garten mit Apfelbaum"],
-    ["foto-09.jpg", "Umgebung"]
-  ];
-  var tones = ["", "g2", "g3"];
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function scrollTo(el) { el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
 
-  function placeholder(label, i) {
-    var d = document.createElement("div");
-    d.className = "tile " + tones[i % 3];
-    d.innerHTML = "<em>Foto folgt: " + label + "</em>";
-    return d;
-  }
-
-  function photo(file, label, i) {
-    var img = new Image();
-    img.alt = label + " – Haus Deichbrise, Niebüll";
-    img.loading = "lazy";
-    img.src = "img/" + file;
-    img.onerror = function () { img.replaceWith(placeholder(label, i)); };
-    return img;
-  }
-
-  var gallery = document.getElementById("gallery");
-  if (gallery) {
-    PHOTOS.forEach(function (p, i) {
-      var f = document.createElement("figure");
-      if (i === 0) f.className = "big";
-      f.appendChild(photo(p[0], p[1], i));
-      gallery.appendChild(f);
+  /* ---------- Galerie: Vollbild-Ansicht ----------
+     Ohne JavaScript öffnen die Links einfach das große Bild. */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".gal-link"));
+  var lb = document.getElementById("lightbox");
+  if (lb && links.length && typeof lb.showModal === "function") {
+    var lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lbCount = document.getElementById("lbCount");
+    var current = 0, opener = null;
+    function show(i) {
+      current = (i + links.length) % links.length;
+      var a = links[current], img = a.querySelector("img"), cap = a.parentNode.querySelector("figcaption");
+      lbImg.src = a.getAttribute("href");
+      lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent : "";
+      lbCount.textContent = "Bild " + (current + 1) + " von " + links.length;
+    }
+    links.forEach(function (a, i) {
+      a.setAttribute("aria-label", (a.parentNode.querySelector("figcaption") || {}).textContent + " – groß anzeigen");
+      a.addEventListener("click", function (e) {
+        e.preventDefault(); opener = a; show(i); lb.showModal();
+        document.getElementById("lbClose").focus();
+      });
     });
+    document.getElementById("lbPrev").addEventListener("click", function () { show(current - 1); });
+    document.getElementById("lbNext").addEventListener("click", function () { show(current + 1); });
+    document.getElementById("lbClose").addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+    });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("close", function () { if (opener) opener.focus(); });
   }
-  document.querySelectorAll("[data-photo]").forEach(function (el, i) {
-    el.appendChild(photo(el.dataset.photo, el.dataset.label, i));
-  });
 
   /* ---------- Formular ---------- */
   var form = document.getElementById("requestForm");
@@ -68,6 +59,11 @@
   var agesWrap = form.querySelector("#childAges");
   var agesField = form.querySelector("#agesField");
   var summary = form.querySelector("#summary");
+
+  form.querySelectorAll(".field").forEach(function (f, i) {
+    var err = f.querySelector(".err"), ctl = f.querySelector("input, select, textarea");
+    if (err && ctl) { err.id = err.id || "err-" + i; ctl.setAttribute("aria-describedby", err.id); }
+  });
 
   var today = new Date().toISOString().slice(0, 10);
   arrival.min = today;
@@ -89,6 +85,7 @@
       for (var a = 0; a <= 17; a++) html += "<option value='" + a + "'>" + (a === 0 ? "unter 1" : a) + " J.</option>";
       s.innerHTML = html;
       s.value = old[i] || "6";
+      s.id = "childAge" + i;
       s.style.cssText = "font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sand)";
       agesWrap.appendChild(s);
     }
@@ -147,6 +144,7 @@
   function setInvalid(el, bad) {
     var f = el.closest(".field");
     if (f) f.classList.toggle("invalid", bad);
+    if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
     return !bad;
   }
 
@@ -166,13 +164,16 @@
     arrival.closest(".field").querySelector(".err").textContent = sunday ? "Anreise ist Montag bis Samstag möglich." : "Bitte Anreisedatum wählen.";
     ok = setInvalid(arrival, !arrival.value || sunday) && ok;
     var total = (parseInt(adults.value, 10) || 0) + (parseInt(children.value, 10) || 0);
-    if (total > 4) { agesField.classList.add("invalid"); agesField.style.display = ""; ok = false; }
+    if (total > 4) { agesField.classList.add("invalid"); agesField.style.display = ""; children.setAttribute("aria-invalid", "true"); ok = false; }
+    else children.removeAttribute("aria-invalid");
     var consent = form.querySelector("#terms").checked && form.querySelector("#privacy").checked;
     form.querySelector("#consentErr").style.display = consent ? "none" : "block";
     ok = ok && consent;
     if (!ok) {
-      var first = form.querySelector(".invalid, #consentErr[style*='block']");
-      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      var first = form.querySelector("[aria-invalid=true]") ||
+        (form.querySelector("#agesField.invalid select")) ||
+        (!form.querySelector("#terms").checked ? form.querySelector("#terms") : form.querySelector("#privacy"));
+      if (first) { scrollTo(first); first.focus({ preventScroll: true }); }
       return;
     }
 
@@ -244,7 +245,7 @@
         ? "Wählt euer Mailkonto, prüft die Mail und klickt auf „Senden“:"
         : "Eure Angaben sind nicht verloren. Bitte schickt sie auf einem dieser Wege:";
       btn.disabled = false;
-      btn.textContent = "Unverbindlich anfragen →";
+      btn.textContent = "Unverbindlich anfragen";
       failBox.querySelector("#mailtoLink").href = mailto;
       var to = encodeURIComponent(EMAIL), su = encodeURIComponent(subject), bo = encodeURIComponent(body);
       failBox.querySelector("#gmailLink").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + su + "&body=" + bo;
@@ -252,7 +253,7 @@
       failBox.querySelector("#yahooLink").href = "https://compose.mail.yahoo.com/?to=" + to + "&subject=" + su + "&body=" + bo;
       failBox.querySelector("#copyText").value = "An: " + EMAIL + "\nBetreff: " + subject + "\n\n" + body;
       failBox.style.display = "block";
-      failBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      scrollTo(failBox); failBox.focus({ preventScroll: true });
       }
 
     if (useOwnMail) { useOwnMail = false; showFallback(true); return; }
@@ -276,8 +277,8 @@
         clearTimeout(timer);
         if (String(res.success) === "true") {
           okBox.style.display = "block";
-          btn.textContent = "Anfrage gesendet ✓";
-          okBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          btn.textContent = "Anfrage gesendet";
+          scrollTo(okBox); okBox.focus({ preventScroll: true });
         } else {
           throw new Error(res.message || "Versand fehlgeschlagen");
         }
@@ -306,7 +307,7 @@
   });
 
   form.querySelectorAll("input").forEach(function (el) {
-    el.addEventListener("input", function () { var f = el.closest(".field"); if (f) f.classList.remove("invalid"); });
+    el.addEventListener("input", function () { var f = el.closest(".field"); if (f) f.classList.remove("invalid"); el.removeAttribute("aria-invalid"); });
   });
 
   var y = document.getElementById("year");

@@ -22,13 +22,15 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<a class="skip-link" href="#anfrage">Direkt zur Anfrage</a>
 
-<div class="draft-bar">ENTWURF – gelb markierte Angaben werden noch mit dem Vermieter geklärt.</div>
+<aside class="draft-bar" aria-label="Entwurfshinweis">ENTWURF – gelb markierte Angaben werden noch mit dem Vermieter geklärt.</aside>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Haus Deichbrise<small>Ferienhaus · Niebüll</small></a>
-    <nav>
+    <a class="brand" href="#main">Haus Deichbrise<small>Ferienhaus · Niebüll</small><span class="sr-only"> – zur Startseite</span></a>
+    <nav aria-label="Hauptnavigation">
       <a class="link" href="#haus">Das Haus</a>
       <a class="link" href="#bilder">Bilder</a>
       <a class="link" href="#umgebung">Umgebung</a>
@@ -39,18 +41,18 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- 1 HERO: Zielgruppe vorneweg, Versprechen, CTA -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="rating"><b>9,7</b> „Fantastisch“ · 10 Bewertungen auf Holidu</div>
+      <p class="rating"><span class="sr-only">Bewertung: </span><b>9,7</b><span class="sr-only"> von 10 Punkten,</span> „Fantastisch“ · 10 Bewertungen auf Holidu</p>
       <p class="eyebrow">Für Familien mit Kindern · Nordfriesland</p>
       <h1>Ein ganzes Haus mit Garten – damit eure Kinder im Urlaub nicht leise sein müssen.</h1>
       <p class="lead">95 m², zwei Schlafzimmer, eigene Terrasse und ein Garten mit Hecke rundherum. Wer direkt beim Vermieter anfragt, spart 10 % auf den Wochenpreis.</p>
       <div class="btn-row">
-        <a class="btn" href="#anfrage">Verfügbarkeit anfragen →</a>
+        <a class="btn" href="#anfrage">Verfügbarkeit anfragen <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#bilder">Bilder ansehen</a>
       </div>
       <div class="trust">
@@ -59,7 +61,7 @@
         <span>Self-Check-in</span>
       </div>
     </div>
-    <div class="hero-img" data-photo="foto-01.jpg" data-label="Haus &amp; Garten"></div>
+    <div class="hero-img"><img src="img/haus-gartenseite.webp" srcset="img/haus-gartenseite-klein.webp 640w, img/haus-gartenseite.webp 1600w" sizes="(max-width: 880px) 100vw, 520px" width="1600" height="1201" alt="Gartenseite von Haus Deichbrise: zweistöckiges Haus mit rotem Giebel, Terrasse mit Sichtschutz und Rasen mit Grill" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -103,7 +105,7 @@
         </ul>
       </div>
     </div>
-    <div class="btn-row" style="justify-content:center"><a class="btn" href="#anfrage">Jetzt Reisezeitraum anfragen →</a></div>
+    <div class="btn-row" style="justify-content:center"><a class="btn" href="#anfrage">Jetzt Reisezeitraum anfragen <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -122,8 +124,8 @@
     </div>
     <div class="price-card">
       <span class="tag">−10 % Direkt-Vorteil</span>
-      <div class="old">Wochenpreis 700 €</div>
-      <div class="new">630 €</div>
+      <div class="old"><span class="sr-only">Normaler </span>Wochenpreis 700 €</div>
+      <div class="new"><span class="sr-only">Mit Direkt-Vorteil nur </span>630 €</div>
       <div>pro Woche · bis 4 Personen · zzgl. Endreinigung 100 €</div>
       <small>Bettwäsche, Handtücher, Babybett, Hochstuhl und E-Bike-Laden sind inklusive. Keine Kurtaxe. Kaution 200 €, die ihr nach der Abreise zurückbekommt. Mindestaufenthalt 3 Nächte.</small>
       <a class="btn" style="width:100%;justify-content:center;margin-top:20px" href="#anfrage">Preis für meinen Zeitraum anfragen</a>
@@ -138,7 +140,63 @@
     <h2>Schaut euch um</h2>
   </div>
   <div class="wrap">
-    <div class="gallery" id="gallery"></div>
+    <section class="gal-group" aria-labelledby="bilder-haus-und-garten">
+      <h3 id="bilder-haus-und-garten">Haus &amp; Garten <span class="gal-count">(8 Bilder)</span></h3>
+      <ul class="gallery" role="list">
+        <li><figure><a class="gal-link" href="img/haus-gartenseite.webp" data-w="1600" data-h="1201"><img src="img/haus-gartenseite-klein.webp" width="640" height="480" alt="Gartenseite des Hauses: zweistöckiges Haus mit rotem Giebel und Klinker, weiß-roter Sichtschutz an der Terrasse, Rasen mit Grill und Apfelbaum" loading="lazy" decoding="async"></a><figcaption>Das Haus von der Gartenseite</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/garten-sitzecke-grill.webp" data-w="1600" data-h="1200"><img src="img/garten-sitzecke-grill-klein.webp" width="640" height="480" alt="Großer Rasen mit Apfelbaum, Kugelgrill und Feuerschale; im Hintergrund eine Sitzecke mit zwei Stühlen vor einem Holzsichtschutz" loading="lazy" decoding="async"></a><figcaption>Garten mit Grill und Sitzecke</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/garten-apfelbaum.webp" data-w="1282" data-h="1600"><img src="img/garten-apfelbaum-klein.webp" width="513" height="640" alt="Apfelbaum mitten auf der Rasenfläche, dahinter ein Grill und eine hohe Hecke" loading="lazy" decoding="async"></a><figcaption>Apfelbaum auf der Wiese</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/garten-feuerschale.webp" data-w="1229" data-h="1600"><img src="img/garten-feuerschale-klein.webp" width="492" height="640" alt="Feuerschale auf dem Rasen, darüber ein Zweig des Apfelbaums mit Äpfeln" loading="lazy" decoding="async"></a><figcaption>Feuerschale im Garten</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/sitzecke-gartenhaus.webp" data-w="1600" data-h="1198"><img src="img/sitzecke-gartenhaus-klein.webp" width="640" height="479" alt="Gepflasterte Sitzecke mit zwei Gartenstühlen vor einem Holzsichtschutz neben dem Gartenhaus" loading="lazy" decoding="async"></a><figcaption>Sitzecke am Gartenhaus</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/gartenhaus.webp" data-w="1210" data-h="1600"><img src="img/gartenhaus-klein.webp" width="484" height="640" alt="Kleines rotes Gartenhaus mit weißem Giebel zwischen Apfelbaum und Bäumen" loading="lazy" decoding="async"></a><figcaption>Gartenhaus</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/garten-rose.webp" data-w="1600" data-h="1200"><img src="img/garten-rose-klein.webp" width="640" height="480" alt="Rote Rose vor der Klinkerwand des Hauses" loading="lazy" decoding="async"></a><figcaption>Rosen am Haus</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/garten-hase.webp" data-w="1600" data-h="1200"><img src="img/garten-hase-klein.webp" width="640" height="480" alt="Ein Hase liegt entspannt auf dem Rasen im Garten" loading="lazy" decoding="async"></a><figcaption>Besuch im Garten</figcaption></figure></li>
+      </ul>
+    </section>
+    <section class="gal-group" aria-labelledby="bilder-wohnen-und-kueche">
+      <h3 id="bilder-wohnen-und-kueche">Wohnen &amp; Küche <span class="gal-count">(9 Bilder)</span></h3>
+      <ul class="gallery" role="list">
+        <li><figure><a class="gal-link" href="img/wohnbereich.webp" data-w="1600" data-h="1200"><img src="img/wohnbereich-klein.webp" width="640" height="480" alt="Heller Wohnbereich mit Holzboden und großer Zimmerpflanze, im Hintergrund Esstisch und Schreibtisch" loading="lazy" decoding="async"></a><figcaption>Wohnbereich</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/wohnzimmer-couch.webp" data-w="1600" data-h="1200"><img src="img/wohnzimmer-couch-klein.webp" width="640" height="480" alt="Rote Eckcouch mit rundem Couchtisch, davor eine große Zimmerpflanze" loading="lazy" decoding="async"></a><figcaption>Wohnzimmer mit Eckcouch</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/wohnzimmer-couchtisch.webp" data-w="1600" data-h="1032"><img src="img/wohnzimmer-couchtisch-klein.webp" width="640" height="413" alt="Couchtisch mit gelben Blumen in einer Vase und einer Sektflasche vor der roten Couch" loading="lazy" decoding="async"></a><figcaption>Couchecke</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/essbereich-terrassentuer.webp" data-w="1600" data-h="1067"><img src="img/essbereich-terrassentuer-klein.webp" width="640" height="427" alt="Esstisch mit vier weißen Stühlen vor der Terrassentür, draußen die Terrasse mit Sonnenschirm" loading="lazy" decoding="async"></a><figcaption>Essbereich mit Blick auf die Terrasse</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/essbereich-arbeitsplatz.webp" data-w="1600" data-h="1067"><img src="img/essbereich-arbeitsplatz-klein.webp" width="640" height="427" alt="Essbereich mit weißem Tisch und Stühlen, daneben ein Schreibtisch mit Bildschirm, an der Wand gerahmte Bilder" loading="lazy" decoding="async"></a><figcaption>Essbereich und Arbeitsplatz</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/arbeitsplatz.webp" data-w="1600" data-h="1067"><img src="img/arbeitsplatz-klein.webp" width="640" height="427" alt="Schreibtisch aus Holz mit Bildschirm und Bücherregal" loading="lazy" decoding="async"></a><figcaption>Arbeitsplatz im Wohnzimmer</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/kueche.webp" data-w="1600" data-h="1067"><img src="img/kueche-klein.webp" width="640" height="427" alt="Küchenzeile mit Backofen, Kochfeld, Spüle, Kaffeemaschine, Wasserkocher und Toaster" loading="lazy" decoding="async"></a><figcaption>Küche</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/treppe-eg.webp" data-w="1518" data-h="1600"><img src="img/treppe-eg-klein.webp" width="607" height="640" alt="Holztreppe ins Obergeschoss, daneben ein Kinderhochstuhl und eine Garderobe" loading="lazy" decoding="async"></a><figcaption>Treppe und Garderobe im Erdgeschoss</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/treppe-og.webp" data-w="1518" data-h="1600"><img src="img/treppe-og-klein.webp" width="607" height="640" alt="Treppenabsatz im Obergeschoss mit Holzgeländer und einem Strandbild an der Wand" loading="lazy" decoding="async"></a><figcaption>Obergeschoss</figcaption></figure></li>
+      </ul>
+    </section>
+    <section class="gal-group" aria-labelledby="bilder-schlafen">
+      <h3 id="bilder-schlafen">Schlafen <span class="gal-count">(8 Bilder)</span></h3>
+      <ul class="gallery" role="list">
+        <li><figure><a class="gal-link" href="img/schlafzimmer.webp" data-w="1600" data-h="1067"><img src="img/schlafzimmer-klein.webp" width="640" height="427" alt="Schlafzimmer mit zwei aneinandergestellten weißen Betten, maritimer Bettwäsche und Fenster" loading="lazy" decoding="async"></a><figcaption>Elternschlafzimmer</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/schlafzimmer-abend.webp" data-w="1600" data-h="1067"><img src="img/schlafzimmer-abend-klein.webp" width="640" height="427" alt="Dasselbe Schlafzimmer am Abend mit eingeschalteten Nachttischlampen" loading="lazy" decoding="async"></a><figcaption>Schlafzimmer am Abend</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/schlafzimmer-handtuecher.webp" data-w="1600" data-h="1067"><img src="img/schlafzimmer-handtuecher-klein.webp" width="640" height="427" alt="Rote Handtücher auf dem gemachten Bett mit maritimer Bettwäsche" loading="lazy" decoding="async"></a><figcaption>Bettwäsche und Handtücher inklusive</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/schlafzimmer-schrank.webp" data-w="1200" data-h="1600"><img src="img/schlafzimmer-schrank-klein.webp" width="480" height="640" alt="Weißer Kleiderschrank mit Spiegeltüren, davor ein Bett mit geblümter Bettwäsche" loading="lazy" decoding="async"></a><figcaption>Kleiderschrank</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/kinderzimmer-etagenbett.webp" data-w="1600" data-h="1067"><img src="img/kinderzimmer-etagenbett-klein.webp" width="640" height="427" alt="Kinderzimmer mit Etagenbett aus Holz und bunter Bettwäsche" loading="lazy" decoding="async"></a><figcaption>Kinderzimmer mit Etagenbett</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/kinderzimmer-tisch.webp" data-w="1600" data-h="1067"><img src="img/kinderzimmer-tisch-klein.webp" width="640" height="427" alt="Kindertisch mit zwei Stühlen und Schreibtischlampe neben dem Etagenbett" loading="lazy" decoding="async"></a><figcaption>Spieltisch im Kinderzimmer</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/kinderzimmer.webp" data-w="1600" data-h="1067"><img src="img/kinderzimmer-klein.webp" width="640" height="427" alt="Kinderzimmer mit Dachfenster, Etagenbett, Tisch und Spielsachen" loading="lazy" decoding="async"></a><figcaption>Kinderzimmer</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/ferienmappe-kinder.webp" data-w="841" data-h="631"><img src="img/ferienmappe-kinder-klein.webp" width="640" height="480" alt="Titelblatt der Ferienmappe: „Die Ferienmappe für die Kinder. Sport, Spiel oder Spaß, was würdet ihr gerne machen?“ Darunter das Logo „Ferien in der Deichbrise – Ein Ferienhaus in Nordfriesland“" loading="lazy" decoding="async"></a><figcaption>Ferienmappe für Kinder</figcaption></figure></li>
+      </ul>
+    </section>
+    <section class="gal-group" aria-labelledby="bilder-bad">
+      <h3 id="bilder-bad">Bad <span class="gal-count">(3 Bilder)</span></h3>
+      <ul class="gallery" role="list">
+        <li><figure><a class="gal-link" href="img/badezimmer-waschbecken.webp" data-w="1600" data-h="1067"><img src="img/badezimmer-waschbecken-klein.webp" width="640" height="427" alt="Waschbecken mit Spiegelschrank, rote Handtücher und Dusche im Badezimmer" loading="lazy" decoding="async"></a><figcaption>Badezimmer mit Dusche</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/badezimmer.webp" data-w="1600" data-h="1200"><img src="img/badezimmer-klein.webp" width="640" height="480" alt="Badezimmer mit Toilette, Waschmaschine und Dachfenster" loading="lazy" decoding="async"></a><figcaption>Badezimmer mit Waschmaschine</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/gaeste-wc.webp" data-w="1512" data-h="1600"><img src="img/gaeste-wc-klein.webp" width="605" height="640" alt="Gäste-WC mit Handwaschbecken und Spiegel" loading="lazy" decoding="async"></a><figcaption>Gäste-WC im Erdgeschoss</figcaption></figure></li>
+      </ul>
+    </section>
+    <section class="gal-group" aria-labelledby="bilder-umgebung">
+      <h3 id="bilder-umgebung">Umgebung <span class="gal-count">(3 Bilder)</span></h3>
+      <ul class="gallery" role="list">
+        <li><figure><a class="gal-link" href="img/umgebung-dagebuell-surfen.webp" data-w="1600" data-h="1200"><img src="img/umgebung-dagebuell-surfen-klein.webp" width="640" height="480" alt="Windsurfer auf der Nordsee vor Dagebüll bei kräftigem Wind" loading="lazy" decoding="async"></a><figcaption>Windsurfen vor Dagebüll</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/umgebung-dagebuell-springflut.webp" data-w="1440" data-h="1411"><img src="img/umgebung-dagebuell-springflut-klein.webp" width="640" height="627" alt="Hohes Wasser am Fähranleger in Dagebüll, im Hintergrund eine Fähre" loading="lazy" decoding="async"></a><figcaption>Dagebüll bei Springflut</figcaption></figure></li>
+        <li><figure><a class="gal-link" href="img/umgebung-schafe-deich.webp" data-w="1600" data-h="1014"><img src="img/umgebung-schafe-deich-klein.webp" width="640" height="406" alt="Eine Hand streichelt ein Schaf auf dem Deich, im Hintergrund das Wattenmeer" loading="lazy" decoding="async"></a><figcaption>Schafe am Deich</figcaption></figure></li>
+      </ul>
+    </section>
+    <p class="gal-note">Die Bilder der Umgebung zeigen Ausflugsziele in der Region, nicht das Grundstück.</p>
   </div>
 </section>
 
@@ -165,6 +223,7 @@
         <li>Geschirrspüler</li>
         <li>Kühlschrank</li>
         <li>TV und WLAN</li>
+        <li>Schreibtisch-Arbeitsplatz</li>
         <li>Kinderhochstuhl, kostenlos</li>
       </ul>
     </div>
@@ -174,13 +233,15 @@
         <li>Private Terrasse</li>
         <li>Große Wiese mit Apfelbaum</li>
         <li>Hecke als Sichtschutz</li>
-        <li>Grill und Gartenmöbel</li>
+        <li>Grill, Feuerschale und Gartenmöbel</li>
+        <li>Sitzecke am Gartenhaus</li>
       </ul>
     </div>
     <div class="card">
       <h3>Praktisch</h3>
       <ul>
-        <li>Waschmaschine, 1 Badezimmer</li>
+        <li>Badezimmer mit Dusche und Waschmaschine</li>
+        <li>Gäste-WC im Erdgeschoss</li>
         <li>Parkplatz und Carport</li>
         <li>Fahrradschuppen mit Lademöglichkeit</li>
         <li>Willkommensgeschenk und Kinder-Infomappe</li>
@@ -262,13 +323,16 @@
       </ul>
     </div>
 
-    <form class="form" id="requestForm" novalidate>
+    <form class="form" id="requestForm" novalidate aria-label="Anfrage für Haus Deichbrise">
+      <p class="req-note">Alle Felder ohne den Zusatz „optional“ sind Pflichtfelder.</p>
       <fieldset>
         <legend>1. Reisezeitraum</legend>
-        <div class="cal" id="cal" aria-label="Belegungskalender">
+        <div class="cal" id="cal" role="group" aria-labelledby="calTitle" aria-describedby="calHelp">
+          <p class="sr-only" id="calTitle">Belegungskalender</p>
+          <p class="sr-only" id="calHelp">Mit den Pfeiltasten durch die Tage bewegen, mit Eingabetaste oder Leertaste auswählen. Erst den Anreisetag, dann den Abreisetag wählen. Alternativ die Datumsfelder unter dem Kalender nutzen.</p>
           <div class="cal-head">
             <button type="button" class="cal-nav" id="calPrev" aria-label="Vorheriger Monat">‹</button>
-            <span class="cal-hint" id="calHint">Anreisetag wählen</span>
+            <span class="cal-hint" id="calHint" role="status" aria-live="polite">Anreisetag wählen</span>
             <button type="button" class="cal-nav" id="calNext" aria-label="Nächster Monat">›</button>
           </div>
           <div class="cal-months" id="calMonths"></div>
@@ -294,10 +358,10 @@
             <select id="adults" name="Erwachsene" required><option>1</option><option selected>2</option></select>
           </div>
           <div class="field"><label for="children">Kinder (unter 18)</label>
-            <select id="children" name="Kinder"><option>0</option><option>1</option><option selected>2</option><option>3</option></select>
+            <select id="children" name="Kinder" aria-describedby="guestErr"><option>0</option><option>1</option><option selected>2</option><option>3</option></select>
           </div>
         </div>
-        <div class="field" id="agesField"><label>Alter der Kinder</label><div class="child-ages" id="childAges"></div><span class="err">Das Haus ist für maximal 4 Personen ausgelegt.</span></div>
+        <div class="field" id="agesField" role="group" aria-labelledby="agesLbl"><span class="lbl" id="agesLbl">Alter der Kinder</span><div class="child-ages" id="childAges"></div><span class="err" id="guestErr">Das Haus ist für maximal 4 Personen ausgelegt.</span></div>
         <label class="check"><input type="checkbox" name="Babybett" value="ja"> Babybett gewünscht</label>
         <label class="check"><input type="checkbox" name="Hochstuhl" value="ja"> Kinderhochstuhl gewünscht</label>
       </fieldset>
@@ -326,18 +390,18 @@
           <select id="eta" name="Ankunftszeit"><option value="">– bitte wählen –</option><option>16–18 Uhr</option><option>nach 18 Uhr</option></select>
         </div>
         <div class="field"><label for="message">Nachricht an den Vermieter <span class="opt">(optional)</span></label><textarea id="message" name="Nachricht" placeholder="z. B. Fragen zum Haus, Zusatzbett, besondere Wünsche"></textarea></div>
-        <label class="check"><input type="checkbox" id="terms" required> <span>Ich habe die <a href="mietbedingungen.html" target="_blank">Mietbedingungen</a> zur Kenntnis genommen.</span></label>
-        <label class="check"><input type="checkbox" id="privacy" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Details in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>.</span></label>
-        <p class="err" id="consentErr" style="display:none">Bitte beide Häkchen setzen.</p>
+        <label class="check"><input type="checkbox" id="terms" required aria-describedby="consentErr"> <span>Ich habe die <a href="mietbedingungen.html" target="_blank" rel="noopener">Mietbedingungen<span class="sr-only"> (öffnet in neuem Tab)</span></a> zur Kenntnis genommen.</span></label>
+        <label class="check"><input type="checkbox" id="privacy" required aria-describedby="consentErr"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Details in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung<span class="sr-only"> (öffnet in neuem Tab)</span></a>.</span></label>
+        <p class="err" id="consentErr" role="alert" style="display:none">Bitte beide Häkchen setzen.</p>
       </fieldset>
 
-      <div class="summary-box" id="summary"></div>
+      <div class="summary-box" id="summary" aria-live="polite"></div>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button class="btn" type="submit">Unverbindlich anfragen →</button>
+      <button class="btn" type="submit">Unverbindlich anfragen <span aria-hidden="true">→</span></button>
       <p class="form-note" style="text-align:center"><button type="button" id="ownMail" style="background:none;border:0;color:var(--sea);text-decoration:underline;font:inherit;cursor:pointer;padding:0">Lieber über das eigene Mailkonto senden (Gmail, Outlook, Yahoo …)</button></p>
       <p class="form-note">Eure Anfrage geht direkt an den Vermieter. Ihr bekommt innerhalb von 24 Stunden eine Antwort per E-Mail oder Telefon.</p>
-      <div class="success" id="success"><strong>Danke, eure Anfrage ist angekommen!</strong> Jürgen Mommsen prüft die Verfügbarkeit und meldet sich innerhalb von 24 Stunden bei euch. Bitte schaut auch in den Spam-Ordner.</div>
-      <div class="success fail" id="sendFail">
+      <div class="success" id="success" role="status" tabindex="-1"><strong>Danke, eure Anfrage ist angekommen!</strong> Jürgen Mommsen prüft die Verfügbarkeit und meldet sich innerhalb von 24 Stunden bei euch. Bitte schaut auch in den Spam-Ordner.</div>
+      <div class="success fail" id="sendFail" role="alert" tabindex="-1">
         <strong id="failTitle">Die Anfrage konnte gerade nicht automatisch gesendet werden.</strong> <span id="failSub">Eure Angaben sind nicht verloren. Bitte schickt sie auf einem dieser Wege:</span>
         <p style="margin:14px 0 8px;font-size:.9rem">Die fertige Mail öffnet sich in einem neuen Tab:</p>
         <div class="webmail">
@@ -347,6 +411,7 @@
         </div>
         <div class="btn-row" style="margin-top:10px"><a class="btn ghost" id="mailtoLink" href="#">E-Mail-Programm am Gerät</a><button type="button" class="btn ghost" id="copyBtn">Text kopieren (z. B. für GMX, Web.de, T-Online)</button></div>
         <p style="margin:12px 0 6px;font-size:.9rem">Kopierten Text einfach in eine E-Mail an <strong>deichbrise_nib@yahoo.com</strong> einfügen.</p>
+        <label for="copyText" class="sr-only">Text der Anfrage zum Kopieren</label>
         <textarea id="copyText" readonly style="width:100%;min-height:120px;font:inherit;font-size:.85rem;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff"></textarea>
       </div>
     </form>
@@ -358,11 +423,24 @@
 <footer>
   <div class="wrap">
     <div>© <span id="year"></span> Haus Deichbrise · Jürgen Mommsen · Niebüll</div>
-    <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mietbedingungen.html">Mietbedingungen</a></div>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mietbedingungen.html">Mietbedingungen</a></nav>
   </div>
 </footer>
 
-<div class="mobile-cta"><a class="btn" href="#anfrage">Verfügbarkeit anfragen · −10 %</a></div>
+<nav class="mobile-cta" aria-label="Schnellzugriff"><a class="btn" href="#anfrage">Verfügbarkeit anfragen · −10 %</a></nav>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbCap">
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <div class="lb-bar">
+    <button type="button" class="lb-btn" id="lbPrev"><span aria-hidden="true">‹</span> Zurück<span class="sr-only"> zum vorherigen Bild</span></button>
+    <span class="lb-count" id="lbCount" aria-live="polite"></span>
+    <button type="button" class="lb-btn" id="lbNext">Weiter<span class="sr-only"> zum nächsten Bild</span> <span aria-hidden="true">›</span></button>
+  </div>
+  <div style="text-align:center;margin-top:12px"><button type="button" class="lb-btn" id="lbClose">Schließen</button></div>
+</dialog>
 
 <script src="assets/calendar.js"></script>
 <script src="assets/app.js"></script>

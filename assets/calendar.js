@@ -7,6 +7,9 @@
 
   var MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   var WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  var WD_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  var focusDay = null;        // Tag, der beim nächsten Rendern den Tastaturfokus bekommt
+  var keepFocus = false;
 
   var MIN_NIGHTS = 3;
   function isSunday(s) { return new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)).getDay() === 0; }
@@ -61,10 +64,13 @@
   function renderMonth(y, m) {
     var wrap = document.createElement("div");
     wrap.className = "cal-month";
-    wrap.innerHTML = "<h4>" + MONTHS[m] + " " + y + "</h4>";
+    var mid = "calM" + y + "-" + m;
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-labelledby", mid);
+    wrap.innerHTML = '<h3 class="cal-mtitle" id="' + mid + '">' + MONTHS[m] + " " + y + "</h3>";
     var g = document.createElement("div");
     g.className = "cal-grid";
-    WD.forEach(function (w) { var s = document.createElement("span"); s.className = "wd"; s.textContent = w; g.appendChild(s); });
+    WD.forEach(function (w) { var s = document.createElement("span"); s.className = "wd"; s.setAttribute("aria-hidden", "true"); s.textContent = w; g.appendChild(s); });
     var startWd = (new Date(y, m, 1).getDay() + 6) % 7;
     for (var i = 0; i < startWd; i++) g.appendChild(document.createElement("span"));
     var days = new Date(y, m + 1, 0).getDate();
@@ -79,7 +85,6 @@
       if (s < todayIso) { cls.push("past"); b.disabled = true; }
       else if (nightBooked(s)) {
         cls.push("booked");
-        b.setAttribute("aria-label", s + " belegt");
         // Ein belegter Tag kann Abreisetag sein, wenn die Nächte davor frei sind
         if (!(pick && s > a && !overlaps(a, s))) b.disabled = true;
       } else if (pick && s > a && s < addDays(a, MIN_NIGHTS)) {
@@ -91,6 +96,19 @@
       if (s === a || s === d) cls.push("sel");
       else if (a && d && s > a && s < d) cls.push("in");
       b.className = cls.join(" ");
+      // Vollständige Ansage für Screenreader
+      var dt = new Date(y, m, day), state = [];
+      if (s === todayIso) state.push("heute");
+      if (s === a) state.push("gewählte Anreise");
+      if (s === d) state.push("gewählte Abreise");
+      if (cls.indexOf("past") >= 0) state.push("vergangen");
+      else if (cls.indexOf("booked") >= 0) state.push(b.disabled ? "belegt" : "belegt, als Abreisetag möglich");
+      else if (cls.indexOf("short") >= 0) state.push("unter dem Mindestaufenthalt von " + MIN_NIGHTS + " Nächten");
+      else if (cls.indexOf("noarr") >= 0) state.push("frei, aber keine Anreise am Sonntag");
+      else state.push("frei");
+      b.setAttribute("aria-label", WD_LONG[dt.getDay()] + ", " + day + ". " + MONTHS[m] + " " + y + ", " + state.join(", "));
+      b.setAttribute("aria-pressed", (s === a || s === d) ? "true" : "false");
+      b.tabIndex = -1;
       g.appendChild(b);
     }
     wrap.appendChild(g);
@@ -122,12 +140,47 @@
     else if (a && (!d || d <= a)) setHint("Jetzt Abreisetag wählen (mind. " + MIN_NIGHTS + " Nächte)");
     else if (a && d) setHint("Zeitraum gewählt – neuer Klick wählt neue Anreise");
     else setHint("Anreisetag wählen (Mo–Sa)");
+
+    // Roving Tabindex: genau ein Tag ist per Tab erreichbar
+    var btns = monthsEl.querySelectorAll("button[data-day]:not(:disabled)");
+    var target = (focusDay && monthsEl.querySelector('button[data-day="' + focusDay + '"]:not(:disabled)')) ||
+      (d && monthsEl.querySelector('button[data-day="' + d + '"]:not(:disabled)')) ||
+      (a && monthsEl.querySelector('button[data-day="' + a + '"]:not(:disabled)')) || btns[0];
+    if (target) {
+      target.tabIndex = 0;
+      if (keepFocus) target.focus();
+    }
+    keepFocus = false;
   }
+
+  function moveFocus(from, delta) {
+    var t = addDays(from, delta), step = delta > 0 ? 1 : -1;
+    for (var n = 0; n < 400; n++) {
+      if (t < todayIso) return;
+      var winStart = iso(new Date(first.getFullYear(), first.getMonth() + offset, 1));
+      var winEnd = iso(new Date(first.getFullYear(), first.getMonth() + offset + 2, 0));
+      if (t < winStart && offset > 0) { offset--; }
+      else if (t > winEnd && offset < MAX_OFFSET) { offset++; }
+      else if (t < winStart || t > winEnd) return;
+      render();
+      var b = monthsEl.querySelector('button[data-day="' + t + '"]');
+      if (b && !b.disabled) { focusDay = t; keepFocus = true; render(); return; }
+      t = addDays(t, step);
+    }
+  }
+
+  monthsEl.addEventListener("keydown", function (e) {
+    var b = e.target.closest("button[data-day]");
+    if (!b) return;
+    var map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    if (map[e.key]) { e.preventDefault(); moveFocus(b.dataset.day, map[e.key]); }
+  });
 
   monthsEl.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-day]");
     if (!b || b.disabled) return;
     var s = b.dataset.day, a = arrival.value;
+    focusDay = s; keepFocus = true;
     if (picking() && s > a) {
       // Abreisetag immer ins Feld übernehmen; ist er ungültig, zeigt der Hinweis warum
       setInput(departure, s);

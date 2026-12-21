@@ -17,11 +17,13 @@ Entwurf auf GitHub Pages, später Übernahme nach WordPress.
 | `assets/calendar.js` | Belegungskalender im Anfrageformular |
 | `data/belegung.json` | Belegte Zeiträume, wird automatisch erzeugt |
 | `scripts/ical_to_json.py` + `.github/workflows/belegung.yml` | Kalender-Sync alle 3 Stunden |
-| `img/` | Fotos hier ablegen: `foto-01.jpg` bis `foto-09.jpg` |
+| `img/` | Fotos (WebP, groß und klein) |
 
-## Fotos einfügen
+## Fotos
 
-Dateien als `img/foto-01.jpg`, `img/foto-02.jpg` … hochladen. `foto-01.jpg` ist das Hero- und Galeriebild. Reihenfolge und Beschriftung stehen oben in `assets/app.js` (Liste `PHOTOS`). Weitere Fotos einfach dort ergänzen. Fehlende Dateien zeigen automatisch einen Platzhalter.
+Alle Fotos liegen in `img/` als WebP in zwei Größen (`name.webp` bis 1600 px, `name-klein.webp` 640 px). Metadaten sind entfernt. Die Galerie steht direkt im HTML von `index.html` (Abschnitt „Bilder“). Jedes Bild hat einen Alternativtext (`alt`) und eine Bildunterschrift.
+
+Nicht verwendet (rechtlich ungeklärt): die beiden Flurfotos mit Gemälden (Urheberrecht des Malers) und „Strandsegeln Rømø“ (erkennbare Personen, Einwilligung nötig).
 
 ## Offene Punkte
 
@@ -52,3 +54,7 @@ Blöcke über 60 Tage werden als „Kalender geschlossen“ gewertet und ignorie
 Der Link gehört **nicht** in den Code, weil das Repo öffentlich ist.
 
 **WordPress:** Dort z. B. das Plugin „WP Booking Calendar“ oder „ICS Calendar“ mit demselben iCal-Link nutzen.
+
+## Barrierefreiheit
+
+Ziel: WCAG 2.1 Stufe AA. Umgesetzt u. a.: Sprunglinks, Landmarken, Alternativtexte, Kontraste ≥ 4,5:1, sichtbarer Tastaturfokus, Kalender mit Pfeiltasten und Screenreader-Ansage, Fehlermeldungen mit Feldern verknüpft, Live-Meldungen, Vollbild-Galerie als `<dialog>` mit Tastatursteuerung, reduzierte Bewegung. Prüfung mit axe-core.
