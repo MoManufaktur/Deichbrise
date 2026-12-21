@@ -205,7 +205,7 @@
 
   render();
 
-  fetch("data/belegung.json", { cache: "no-store" })
+  fetch("data/belegung.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (j) {
       booked = (j.booked || []).filter(function (x) { return x.end > todayIso; });

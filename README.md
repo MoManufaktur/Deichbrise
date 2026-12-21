@@ -16,7 +16,7 @@ Entwurf auf GitHub Pages, später Übernahme nach WordPress.
 | `assets/app.js` | Galerie, Formularprüfung, Mail-Versand |
 | `assets/calendar.js` | Belegungskalender im Anfrageformular |
 | `data/belegung.json` | Belegte Zeiträume, wird automatisch erzeugt |
-| `scripts/ical_to_json.py` + `.github/workflows/belegung.yml` | Kalender-Sync alle 3 Stunden |
+| `scripts/ical_to_json.py` + `.github/workflows/belegung.yml` | Kalender-Sync alle 5 Minuten |
 | `img/` | Fotos (WebP, groß und klein) |
 
 ## Fotos
@@ -42,7 +42,7 @@ Alle offenen Angaben sind auf der Seite **gelb markiert** (`class="ph"`). Vor de
 
 ## Belegungskalender (iCal-Sync)
 
-Eine GitHub Action ruft alle 3 Stunden den iCal-Link ab und schreibt die belegten Zeiträume nach `data/belegung.json`. Die Seite zeigt sie im Kalender an, belegte Tage lassen sich nicht auswählen. Gespeichert werden nur Datumsbereiche, keine Gästenamen.
+Eine GitHub Action ruft alle 5 Minuten den iCal-Link ab und schreibt die belegten Zeiträume nach `data/belegung.json`. Die Seite zeigt sie im Kalender an, belegte Tage lassen sich nicht auswählen. Gespeichert werden nur Datumsbereiche, keine Gästenamen.
 
 **Einrichtung (einmalig):**
 1. Repo → Settings → Secrets and variables → Actions → **New repository secret**
