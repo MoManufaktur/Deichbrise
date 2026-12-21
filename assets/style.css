@@ -255,3 +255,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .req-note{font-size:.88rem;color:var(--ink-soft);margin:-6px 0 18px}
 
 .notice{background:#fff;border:1px solid var(--line);border-left:5px solid #b45309;border-radius:10px;padding:14px 18px;margin:28px auto 0;max-width:800px;color:var(--ink)}
+.legal dl.terms{margin:0}
+.legal dl.terms dt{font-weight:700;margin-top:14px}
+.legal dl.terms dd{margin:2px 0 0;color:#33424c}
+.legal ol.roman{list-style:upper-roman;padding-left:2em}
+.legal ol.roman li{margin-bottom:8px}
