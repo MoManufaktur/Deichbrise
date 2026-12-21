@@ -49,7 +49,7 @@ Eine GitHub Action ruft alle 3 Stunden den iCal-Link ab und schreibt die belegte
 2. Name: `ICAL_URLS` · Wert: der iCal-Link (mehrere Kalender: ein Link pro Zeile, z. B. Booking.com und Holidu)
 3. Repo → Actions → „Belegungskalender synchronisieren“ → **Run workflow** (erster Abgleich sofort)
 
-Blöcke über 60 Tage werden als „Kalender geschlossen“ gewertet und ignoriert (änderbar über `MAX_BLOCK_DAYS` in `scripts/ical_to_json.py`).
+Alle Blöcke werden 1:1 übernommen. Booking.com ist der führende Kalender: Was dort geschlossen ist, erscheint auf der Seite als belegt.
 
 Der Link gehört **nicht** in den Code, weil das Repo öffentlich ist.
 

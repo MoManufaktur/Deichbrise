@@ -146,6 +146,7 @@
     var target = (focusDay && monthsEl.querySelector('button[data-day="' + focusDay + '"]:not(:disabled)')) ||
       (d && monthsEl.querySelector('button[data-day="' + d + '"]:not(:disabled)')) ||
       (a && monthsEl.querySelector('button[data-day="' + a + '"]:not(:disabled)')) || btns[0];
+    if (!target && loaded && !a) setHint("In diesen Monaten ist alles belegt – bitte weiterblättern", true);
     if (target) {
       target.tabIndex = 0;
       if (keepFocus) target.focus();

@@ -211,7 +211,7 @@
       "NACHRICHT",
       v("message") || "–",
       "",
-      "Die Mietbedingungen habe ich zur Kenntnis genommen.",
+      "Die Mietbedingungen und die Hausordnung habe ich gelesen und akzeptiere sie.",
       "",
       "Viele Grüße",
       v("firstname") + " " + v("lastname")
